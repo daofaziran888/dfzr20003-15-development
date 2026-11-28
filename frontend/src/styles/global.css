@@ -94,3 +94,21 @@ body { margin: 0; background: #f6f8fb; color: #1f2937; }
 .btn.accent { background: #7c3aed; border-color: #7c3aed; color: #fff; }
 .status-legend { display: flex; gap: 16px; margin: 0 0 8px; font-size: 12px; color: var(--muted); }
 .legend-item { display: inline-block; }
+/* 抢救转评估面板 */
+.rescue-panel { margin-top: 16px; border: 1px solid #f0a43c; border-radius: 8px; background: #fff8ee; padding: 16px; }
+.rescue-panel .panel-head { display: flex; justify-content: space-between; align-items: flex-start; }
+.rescue-panel h3 { margin: 0 0 4px; font-size: 15px; color: #b45309; }
+.panel-desc { margin: 0; color: var(--muted); font-size: 12px; max-width: 760px; }
+.panel-hint { margin: 4px 0 8px; color: var(--muted); font-size: 12px; }
+.panel-message { color: #1f6feb; font-size: 13px; margin: 8px 0; }
+.panel-actions { margin-top: 10px; }
+.rescue-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px; margin-top: 12px; }
+.rescue-card { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 12px; }
+.rescue-card h4 { margin: 0 0 8px; font-size: 13px; }
+.mini-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.mini-table th, .mini-table td { border: 1px solid var(--border); padding: 4px 6px; text-align: left; }
+.team-tabs { display: flex; gap: 8px; margin-bottom: 8px; }
+.booking-result { font-size: 12px; color: #1f6feb; margin: 8px 0 0; }
+.score-form { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; margin-top: 10px; }
+.score-form label { display: flex; flex-direction: column; gap: 2px; font-size: 12px; color: var(--muted); }
+.score-form input { border: 1px solid var(--border); border-radius: 6px; padding: 5px 8px; font-size: 12px; }

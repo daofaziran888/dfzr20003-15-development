@@ -12,6 +12,22 @@ export function request(path: string, init?: RequestInit): Promise<Response> {
   })
 }
 
+export async function postJson<T>(
+  path: string,
+  body: unknown,
+): Promise<T> {
+  const response = await request(path, {
+    method: 'POST',
+    body: JSON.stringify(body),
+  })
+  if (!response.ok) {
+    const detail = await response.json().catch(() => null)
+    const message = detail?.detail || `接口返回 ${response.status}，数据未更新`
+    throw new Error(typeof message === 'string' ? message : '接口返回错误')
+  }
+  return (await response.json()) as T
+}
+
 export async function fetchJson<T>(path: string): Promise<T> {
   const response = await request(path)
   if (!response.ok) {

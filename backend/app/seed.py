@@ -653,3 +653,106 @@ SEED_ROWS: dict[str, list[dict[str, Any]]] = {
   '生效版本': '濒危抢救样例3',
   '备注说明': '濒危抢救样例3'}]
 }
+
+# ── 濒危抢救 → 传承评估 场景数据 ─────────────────────────────────────
+# 老艺人周阿炳周五只能参加一场一小时访谈；两项抢录申请都需要他到场。
+# 第一项已开始预约、尚未签访谈回执；第二项的濒危等级复核件处于待复核。
+SCENARIO_CRAFT_CATEGORY_ID = 4
+SCENARIO_ARTISAN_ID = 4
+SCENARIO_RESCUE_IDS = (4, 5)
+SCENARIO_EVALUATION_ID = 4
+SCENARIO_FRIDAY = "2026-12-04"
+SCENARIO_SIGNED_DATE = "2026-11-27"
+SCENARIO_RECORDING_NO = "REC-20261127-01"
+
+SEED_ROWS["craft_category"].append({
+    "id": SCENARIO_CRAFT_CATEGORY_ID,
+    "status": "已确认",
+    "pending": False,
+    "abnormal": False,
+    "门类名称": "竹编技艺",
+    "所属级别": "省级",
+    "申报批次": "2026-抢救评估批次",
+    "保护单位": "县非遗保护中心",
+    "登记编号": "CRAF-0004",
+    "负责人": "保护专员·陈",
+    "生效版本": "v1",
+    "备注说明": "老艺人周阿炳所承竹编门类",
+})
+
+SEED_ROWS["artisan"].append({
+    "id": SCENARIO_ARTISAN_ID,
+    "status": "已确认",
+    "pending": False,
+    "abnormal": False,
+    "姓名": "周阿炳",
+    "技艺方向": "竹编技艺",
+    "传承谱系": "周氏竹编第三代",
+    "评定等级": "省级代表性传承人",
+    "登记编号": "ARTI-0004",
+    "负责人": "保护专员·陈",
+    "生效版本": "v1",
+    "备注说明": "老艺人，周五仅能参加一场一小时访谈",
+    "门类ID": SCENARIO_CRAFT_CATEGORY_ID,
+    "所属门类": "竹编技艺",
+})
+
+SEED_ROWS["emer_rescue"].extend([
+    {
+        "id": 4,
+        "status": "已确认",
+        "pending": False,
+        "abnormal": False,
+        "濒危等级": "濒危",
+        "抢救方案": "紧急口述史采录（第一项）",
+        "实施团队": "抢救组",
+        "抢救周期": "2026-11-27 至 2026-12-04",
+        "登记编号": "EMER-URG-0001",
+        "负责人": "抢救组·李",
+        "生效版本": "v1",
+        "备注说明": "已开始预约周五访谈，尚未签访谈回执",
+        "传承人ID": SCENARIO_ARTISAN_ID,
+        "门类ID": SCENARIO_CRAFT_CATEGORY_ID,
+        "门类名称": "竹编技艺",
+        "复核状态": "已复核",
+        "关联评估ID": SCENARIO_EVALUATION_ID,
+    },
+    {
+        "id": 5,
+        "status": "待复核",
+        "pending": True,
+        "abnormal": True,
+        "濒危等级": "濒危",
+        "抢救方案": "紧急口述史采证（第二项）",
+        "实施团队": "传承评估组",
+        "抢救周期": "2026-11-28 至 2026-12-11",
+        "登记编号": "EMER-URG-0002",
+        "负责人": "评估员·王",
+        "生效版本": "v1",
+        "备注说明": "濒危等级更正后拟升为极度濒危；仍需在下次评估前采证",
+        "传承人ID": SCENARIO_ARTISAN_ID,
+        "门类ID": SCENARIO_CRAFT_CATEGORY_ID,
+        "门类名称": "竹编技艺",
+        "复核状态": "待复核",
+        "关联评估ID": SCENARIO_EVALUATION_ID,
+    },
+])
+
+SEED_ROWS["evaluation"].append({
+    "id": SCENARIO_EVALUATION_ID,
+    "status": "待确认",
+    "pending": True,
+    "abnormal": False,
+    "评估对象": "周阿炳竹编技艺传承评估",
+    "评估周期": "2026年度",
+    "评分结果": "待评分",
+    "评估机构": "县非遗保护中心",
+    "登记编号": "EVAL-0004",
+    "负责人": "评估员·王",
+    "生效版本": "v1",
+    "备注说明": "凭暂行采证回执预约取证，正式评分须写明采用的采证批次",
+    "传承人ID": SCENARIO_ARTISAN_ID,
+    "门类ID": SCENARIO_CRAFT_CATEGORY_ID,
+    "门类名称": "竹编技艺",
+    "复核事项": "紧急口述是否在下次评估前采证",
+})

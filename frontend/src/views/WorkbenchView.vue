@@ -95,6 +95,12 @@
       <span v-if="crossRefInfo" class="cross-ref-info">{{ crossRefInfo }}</span>
     </footer>
 
+    <!-- 抢救转评估面板 -->
+    <RescueEvaluationPanel
+      v-if="meta.key === 'emer_rescue'"
+      :module-key="meta.key"
+    />
+
     <!-- 跨模块传承链面板 -->
     <aside v-if="showHeritagePanel" class="heritage-panel" data-testid="heritage-panel">
       <div class="panel-head">
@@ -131,6 +137,7 @@ import {
   runAction as applyAction,
 } from '@/api/backend-service'
 import { fetchJson } from '@/api/client'
+import RescueEvaluationPanel from '@/components/RescueEvaluationPanel.vue'
 import type { EntryRow } from '@/data/types'
 
 const props = defineProps<{ moduleKey: string }>()
@@ -208,7 +215,10 @@ async function submitCreate() {
 async function runAction(action: string, row: EntryRow) {
   errorMessage.value = ''
   try {
-    const result = await applyAction(meta.key, Number(row.id), action)
+    const values = action === '抢救转评估'
+      ? { proposed_level: String(row['濒危等级'] || '') }
+      : {}
+    const result = await applyAction(meta.key, Number(row.id), action, values)
     if (!result.ok) throw new Error(result.message)
     await reload()
   } catch (error) {

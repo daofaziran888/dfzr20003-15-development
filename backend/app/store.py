@@ -14,12 +14,25 @@ class Store:
         self._tables: dict[str, list[dict[str, Any]]] = {
             name: [dict(row) for row in rows] for name, rows in SEED_ROWS.items()
         }
+        # 业务流水线使用的辅助台账：复核件、采证回执、预约、录音。
+        # 这些表不参与 18 个通用模块的列表与统计，避免污染模块看板。
+        self._aux: dict[str, list[dict[str, Any]]] = {}
 
     def module_names(self) -> list[str]:
         return sorted(self._tables)
 
     def rows(self, module: str) -> list[dict[str, Any]]:
         return self._tables.setdefault(module, [])
+
+    def aux_rows(self, name: str) -> list[dict[str, Any]]:
+        """辅助台账（濒危等级复核件、采证回执、预约、录音）。"""
+        return self._aux.setdefault(name, [])
+
+    def aux_find(self, name: str, entry_id: int) -> dict[str, Any] | None:
+        for row in self.aux_rows(name):
+            if int(row.get("id", 0)) == entry_id:
+                return row
+        return None
 
     def find(self, module: str, entry_id: int) -> dict[str, Any] | None:
         for row in self.rows(module):
